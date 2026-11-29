@@ -1,7 +1,5 @@
 # Image URL to use all building/pushing image targets
 IMG ?= dns-masquerading-operator:latest
-# K8s version used by envtest
-ENVTEST_K8S_VERSION = 1.34.1
 COREDNS_VERSION= 1.13.1
 
 # Set shell to bash
@@ -120,7 +118,9 @@ coredns: $(LOCALBIN) ## Install coredns
 
 .PHONY: envtest
 envtest: setup-envtest coredns ## Install envtest binaries
-	@ENVTESTDIR=$$($(LOCALBIN)/setup-envtest use $(ENVTEST_K8S_VERSION) --bin-dir $(LOCALBIN) -p path) && \
+	@K8S_VERSION=$$(go list -m -f '1{{slice .Version 2}}' k8s.io/api) && \
+	ENVTESTDIR=$$($(LOCALBIN)/setup-envtest use "<=$$K8S_VERSION!" --bin-dir $(LOCALBIN) -p path) && \
+	echo "Using envtest Kubernetes version: $$(basename $$ENVTESTDIR)" && \
 	chmod -R u+w $$ENVTESTDIR && \
 	rm -f $(LOCALBIN)/k8s/current && \
 	ln -s $$ENVTESTDIR $(LOCALBIN)/k8s/current && \
