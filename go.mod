@@ -9,7 +9,7 @@ require (
 	github.com/onsi/gomega v1.45.1
 	github.com/pkg/errors v0.9.1
 	github.com/sap/go-generics v0.2.83
-	istio.io/client-go v1.32.1
+	istio.io/client-go v1.32.2
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
 	k8s.io/client-go v0.37.4
@@ -88,7 +88,7 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
-	istio.io/api v1.32.0-alpha.0.0.20261021173038-97748e4cb005 // indirect
+	istio.io/api v1.32.2-0.20261216012523-22190d5fd67f // indirect
 	k8s.io/apiextensions-apiserver v0.37.0 // indirect
 	k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
